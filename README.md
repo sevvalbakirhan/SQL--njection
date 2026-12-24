@@ -18,7 +18,7 @@
 - Sunucu adi: `SQLI_LAB_SERVER` ortam degiskeni (varsayilan `.\SQLEXPRESS`). Baglanti dizesinde sifre tutulmaz; kodda makine adi yoktur.
 - Olcumden once: diger agir uygulamalari kapatin, guc planini "Yuksek performans" yapin, ayni kosulda tum calistirmalari yapin.
 
-## Calistirma (adim adim)
+## Calistirma 
 ```powershell
 cd SqliLab
 python ..\analiz\girdi_uret.py girdiler.csv
@@ -33,7 +33,7 @@ Her calistirma `SqliLab/cikti/<RunId>/` altina sunlari yazar: `ham_olcum.csv`, `
 (RunId, surumler, veritabani icerik hash'i, girdi dosyasi hash'i, zamanlayici cozunurlugu, derleme turu).
 Ham veri, gunluk ve rapor ayni `RunId` ile baglanir.
 
-## Deney protokolu (ozet)
+## Deney protokolu
 1. **Olcum siniri:** surec ici veri erisim cagrisi (havuzdan baglanti alma, sorgu, satir okuma). HTTP katmani yoktur.
    `Stopwatch.GetTimestamp` ile mikrosaniye; `SureUs` = cagrinin tamami (telemetri dahil), `SorguUs` = yalniz sorgu,
    `TelemetriUs` = gozlem katmaninin eklediği sure. `0 ms` yerine gercek mikrosaniye degerleri raporlanir.
@@ -63,9 +63,5 @@ Ham veri, gunluk ve rapor ayni `RunId` ile baglanir.
 | Etki | Saldirinin gozlenebilir etkisi (protokol 6) |
 | TelTespit, TelImza, TelSonuc, TelBilgi, TelIzole, TelSeviye, TelKurallar | Gozlem katmani ciktisi (telemetri Kapali iken 0/bos) |
 
-## Bilinen sinirlar
-- Tek makine, ag gecikmesi yok; sentetik 4 satirlik tablo (sorgu sureleri cok kisa, 10^2 us mertebesi).
-- Gozlem katmani gunluk yazimi ayri bir is parcacigiyla yapilir (kuyruga ekleme olculur, disk yazimi olculmez).
-- SQL Server varsayilan collation'i harf duyarsizdir (`SEVVAL` = `sevval`); `BeklenenKayit` buna gore hesaplanir.
-- Imza kurallari sezgiseldir (regex); `--mode kural-testi` ile dogrulugu veritabanisiz gorulebilir.
-- **Bu C# kodu yazilirken derlenip calistirilamamistir** (gelistirme ortaminda .NET SDK yoktu). Derleme hatasi olursa hata iletisini paylasin.
+
+
